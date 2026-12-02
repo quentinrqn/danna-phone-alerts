@@ -6,29 +6,29 @@ Petit service Next.js qui envoie des notifications **ntfy** (téléphone) quand 
 
 | Méthode | Chemin | Rôle |
 |--------|--------|------|
-| `POST` | `/api/visit` | Ping visite (batch ~45 s) |
-| `POST` | `/api/order` | Alerte commande (+ e-mail optionnel) |
+| `POST` | `/api/visit` | Ping visite (batch ~45 s) — exige `NOTIFY_SECRET` |
+| `POST` | `/api/order` | Alerte commande (+ e-mail optionnel) — exige `NOTIFY_SECRET` |
 | `GET` | `/api/health` | Statut |
 
 ## Variables d’environnement
 
 | Nom | Requis | Description |
 |-----|--------|-------------|
-| `NTFY_TOPIC` | recommandé | Topic ntfy (défaut documenté) |
+| `NTFY_TOPIC` | oui | Topic ntfy (uniquement via env / secrets) |
+| `NOTIFY_SECRET` | oui | Bearer / `X-Notify-Secret` pour les POST |
 | `NTFY_SERVER` | non | Défaut `https://ntfy.sh` |
-| `NOTIFY_SECRET` | non | Si défini, exige Bearer / `X-Notify-Secret` |
 | `ORDER_NOTIFY_EMAIL` | non | Destinataire e-mail commande |
 | `RESEND_API_KEY` | non | Clé Resend (sinon ntfy seul) |
 
 ## Dev local
 
 ```bash
+cp .env.example .env.local
+# renseigner NTFY_TOPIC et NOTIFY_SECRET
 npm install
 npm run dev
 ```
 
 ## Topic ntfy
 
-`dannapatiss-alerts-42bb6c17cdba8190`
-
-S’abonner dans l’app ntfy ou sur https://ntfy.sh/app .
+Abonnez-vous dans l’app ntfy au topic défini dans le secret `NTFY_TOPIC` (voir le guide projet, hors dépôt public).

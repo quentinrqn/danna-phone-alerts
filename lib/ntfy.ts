@@ -12,6 +12,9 @@ export async function sendNtfy(
   payload: NtfyPayload,
 ): Promise<{ ok: boolean; error?: string }> {
   const topic = getNtfyTopic();
+  if (!topic) {
+    return { ok: false, error: "NTFY_TOPIC is not configured" };
+  }
   const server = getNtfyServer();
   const url = `${server}/`;
 

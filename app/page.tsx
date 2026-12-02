@@ -32,8 +32,8 @@ export default function Home() {
           <a href="https://ntfy.sh/app" rel="noreferrer" target="_blank">
             ntfy.sh/app
           </a>
-          , puis abonnez-vous au topic documenté dans le guide projet
-          (fichier <code>danna-phone-alerts.md</code>).
+          , puis abonnez-vous au topic défini dans le secret{" "}
+          <code>NTFY_TOPIC</code> (guide projet, hors dépôt).
         </p>
       </section>
 
