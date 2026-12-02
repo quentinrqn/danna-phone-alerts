@@ -2,7 +2,7 @@
 
 Service autonome pour notifier le téléphone de Quentin quand quelqu’un **visite** le site ou **passe commande** sur [dannapatiss.fr](https://dannapatiss.fr).
 
-> **Statut (2 déc. 2026, Europe/Paris) :** app **live** : `https://danna-phone-alerts.apps.grok.bot`. Passer la visibilité en **public** dans Publish Settings si Vercel doit appeler les API. Secrets configurés.
+> **Statut (2 déc. 2026, Europe/Paris) :** app **live et publique** : `https://danna-phone-alerts.apps.grok.bot`. Brancher Vercel avec `DANNA_NOTIFY_URL` + `DANNA_NOTIFY_SECRET`.
 
 ## BASE_URL (live)
 
