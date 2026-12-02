@@ -2,8 +2,9 @@
 
 Service autonome pour notifier le téléphone de Quentin quand quelqu’un **visite** le site ou **passe commande** sur [dannapatiss.fr](https://dannapatiss.fr).
 
-> **Statut (2 déc. 2026, Europe/Paris) :** code poussé sur GitHub [`quentinrqn/danna-phone-alerts`](https://github.com/quentinrqn/danna-phone-alerts). Publication Cursor (`publish-app`) en cours — slug proposé : `danna-phone-alerts`, visibilité **public** (requis pour que Vercel / dannapatiss.fr puisse POSTer).  
-> Remplacez `BASE_URL` ci-dessous par l’URL publique une fois la publication confirmée.
+> **Statut (2 déc. 2026, Europe/Paris) :** code sur GitHub [`quentinrqn/danna-phone-alerts`](https://github.com/quentinrqn/danna-phone-alerts) (`main`). Smoke local OK (health + commande + batch visites → ntfy).  
+> **Publication Cursor proposée** (slug `danna-phone-alerts`) — **à confirmer** dans le dialogue Publish de [cet agent](https://cursor.com/agents/bc-af1dc370-f918-5562-98cc-ed1ae0359745) : choisir **public** (requis pour que Vercel / dannapatiss.fr puisse POSTer) et accepter les conditions.  
+> Secrets `NTFY_TOPIC` / `NTFY_SERVER` déclarés ; valeurs à ajouter dans le formulaire Secrets Cursor (le code a déjà un défaut pour le topic).
 
 ## BASE_URL (live)
 
@@ -11,7 +12,7 @@ Service autonome pour notifier le téléphone de Quentin quand quelqu’un **vis
 BASE_URL=https://danna-phone-alerts.cursor.app
 ```
 
-*(Proposé ; confirmer après publish. Si le slug est pris, Cursor ajoutera un suffixe — mettre à jour cette valeur.)*
+*(URL proposée après confirmation publish. Si le slug est pris, Cursor ajoute un suffixe — mettre à jour cette valeur et `DANNA_NOTIFY_URL`.)*
 
 ## Topic ntfy à s’abonner
 
@@ -51,13 +52,13 @@ Le dépôt DannaPatiss n’est **pas** accessible depuis Cursor : à faire à la
 
 ### 1. Variable d’environnement Vercel
 
-Ajoutez sur le projet Vercel du site :
+Sur le projet Vercel du site, ajoutez :
 
 ```text
 DANNA_NOTIFY_URL=https://danna-phone-alerts.cursor.app
 ```
 
-(Remplacez par l’URL réelle si le slug publié diffère.)
+(Remplacez par l’URL réelle si le slug publié diffère.) Puis **redéployez**.
 
 Optionnel si vous activez `NOTIFY_SECRET` côté service :
 
@@ -65,11 +66,9 @@ Optionnel si vous activez `NOTIFY_SECRET` côté service :
 DANNA_NOTIFY_SECRET=choisissez-un-secret-long
 ```
 
-Puis redéployez.
-
 ### 2. Ping visite (client ou middleware)
 
-Exemple côté navigateur (à coller dans un layout / analytics léger) :
+Exemple côté navigateur (layout / analytics léger) :
 
 ```js
 fetch(`${process.env.NEXT_PUBLIC_DANNA_NOTIFY_URL}/api/visit`, {
@@ -83,7 +82,7 @@ fetch(`${process.env.NEXT_PUBLIC_DANNA_NOTIFY_URL}/api/visit`, {
 }).catch(() => {});
 ```
 
-Si l’URL est injectée côté serveur uniquement, préférez un petit `Route Handler` Next sur le site qui relaie vers le service (évite d’exposer l’URL dans le bundle si vous ajoutez un secret).
+Préférez un `Route Handler` Next côté serveur si vous utilisez un secret (évite d’exposer l’URL/secret dans le bundle).
 
 ### 3. Alerte commande (checkout réussi)
 
@@ -114,7 +113,7 @@ await fetch(`${process.env.DANNA_NOTIFY_URL}/api/order`, {
 
 ## Secrets côté app d’alertes (Cursor)
 
-Déclarés pour la publication ; à renseigner dans Cursor → Secrets si besoin :
+Déclarés via `bind-app-secrets` ; renseigner les valeurs dans Cursor → Secrets :
 
 | Secret | Rôle | Valeur attendue |
 |--------|------|-----------------|
@@ -124,7 +123,7 @@ Déclarés pour la publication ; à renseigner dans Cursor → Secrets si besoin
 | `ORDER_NOTIFY_EMAIL` | Optionnel, e-mail commande | — |
 | `RESEND_API_KEY` | Optionnel, envoi via Resend | — |
 
-Sans Resend / e-mail : **ntfy seul** (comportement par défaut). Le topic a aussi un défaut dans le code si le secret n’est pas encore renseigné.
+Sans Resend / e-mail : **ntfy seul**. Le topic a un défaut dans le code si le secret n’est pas encore renseigné.
 
 ## Comment tester
 
@@ -137,5 +136,5 @@ Sans Resend / e-mail : **ntfy seul** (comportement par défaut). Le topic a auss
 
 ## Repo
 
-- GitHub : https://github.com/quentinrqn/danna-phone-alerts
+- GitHub : https://github.com/quentinrqn/danna-phone-alerts (`main`)
 - Archive source : `/cursor/stores/bc-90fe1525-d725-4d7c-9c40-3570d343cf45/artifacts/danna-phone-alerts-src.tgz`
