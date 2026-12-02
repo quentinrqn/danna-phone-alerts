@@ -2,12 +2,12 @@
 
 Service autonome pour notifier le téléphone de Quentin quand quelqu’un **visite** le site ou **passe commande** sur [dannapatiss.fr](https://dannapatiss.fr).
 
-> **Statut (2 déc. 2026, Europe/Paris) :** code sur GitHub [`quentinrqn/danna-phone-alerts`](https://github.com/quentinrqn/danna-phone-alerts). Correctifs security-review : `NTFY_TOPIC` et `NOTIFY_SECRET` **uniquement** via secrets/env (plus de topic en clair dans le code). Publication Cursor à reconfirmer (**public**).
+> **Statut (2 déc. 2026, Europe/Paris) :** app **live** : `https://danna-phone-alerts.apps.grok.bot`. Passer la visibilité en **public** dans Publish Settings si Vercel doit appeler les API. Secrets configurés.
 
 ## BASE_URL (live)
 
 ```text
-BASE_URL=https://danna-phone-alerts.cursor.app
+BASE_URL=https://danna-phone-alerts.apps.grok.bot
 ```
 
 *(Proposé ; confirmer après publish. Si le slug est pris, Cursor ajoute un suffixe.)*
@@ -47,7 +47,7 @@ CORS autorisé pour :
 ### 1. Variables d’environnement Vercel
 
 ```text
-DANNA_NOTIFY_URL=https://danna-phone-alerts.cursor.app
+DANNA_NOTIFY_URL=https://danna-phone-alerts.apps.grok.bot
 DANNA_NOTIFY_SECRET=<même valeur que NOTIFY_SECRET côté app alertes>
 ```
 
