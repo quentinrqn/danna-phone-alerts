@@ -1,0 +1,40 @@
+:root {
+  --bg0: #1a120e;
+  --bg1: #2c1c14;
+  --cream: #f7efe6;
+  --accent: #c45c26;
+  --muted: #cbb8a8;
+  --line: rgba(247, 239, 230, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+  color: var(--cream);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #4a2a1a 0%, transparent 55%),
+    radial-gradient(900px 500px at 90% 0%, #3a2218 0%, transparent 50%),
+    linear-gradient(165deg, var(--bg0), var(--bg1));
+  line-height: 1.5;
+}
+
+a {
+  color: var(--accent);
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+  background: rgba(0, 0, 0, 0.28);
+  padding: 0.12em 0.35em;
+  border-radius: 4px;
+}
